@@ -7,3 +7,6 @@ temporary screenshots/
 
 # Claude local config
 .claude/
+
+# Private — never commit
+_private/
