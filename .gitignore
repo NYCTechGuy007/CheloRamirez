@@ -1,5 +1,6 @@
 # Dev tooling
 _dev/node_modules/
+_dev/tailwind-build/node_modules/
 _dev/check-script.mjs
 
 # Local dev artifacts

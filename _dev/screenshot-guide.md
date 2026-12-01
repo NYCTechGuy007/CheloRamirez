@@ -42,3 +42,26 @@ Check: spacing/padding, font size/weight/line-height, colors (exact hex), alignm
 - Saves 7 files: `screenshot-tablet-hero.png`, etc.
 - Use after any nav or layout change to verify the 768–1024px breakpoint
 - Expected nav: links visible, lang toggle visible, social icons hidden, no hamburger
+
+## Full page
+
+`node _dev/screenshot-full.mjs http://localhost:3000`
+
+- Saves a single `full-page.png` at 1440×900 viewport, full scroll height
+- Use to get a scrollable overview of the entire page in one image
+
+## Multi-width (breakpoint check)
+
+`node _dev/screenshot-widths.mjs http://localhost:3000`
+
+- Saves `nav-1024.png`, `nav-1200.png`, `nav-1280.png`, `nav-1366.png`, `nav-1440.png`
+- Each at 800px viewport height (above-fold crop)
+- Use to check nav layout across the xl breakpoint boundary (1024 vs 1280+)
+
+## Per-section (nodal)
+
+`node _dev/screenshot-nodal.mjs http://localhost:3000`
+
+- Saves `nodal-hero.png` through `nodal-contact.png` (7 sections)
+- Scrolls to each section ID before capturing — good for checking in-view states
+- Does not delete previous nodal files; overwrite is safe since filenames are fixed

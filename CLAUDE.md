@@ -9,10 +9,10 @@ Static website. No build tools, no framework. Three core files:
 - `private-events.html` — standalone B2B landing page for private event prospects
 - `config.js` — all social links, booking email, Web3Forms key, and media embed IDs. Always update here, never hardcode in HTML.
 
-Standalone landing pages (like `private-events.html`) are allowed when they serve a distinct audience or purpose. They share the same CDN stack, Tailwind config, and design system as `index.html` but are self-contained with their own `<script>` block and TRANSLATIONS object.
+Standalone landing pages (like `private-events.html`) are allowed when they serve a distinct audience or purpose. They share the same `tailwind.css`, Tailwind config, and design system as `index.html` but are self-contained with their own `<script>` block and TRANSLATIONS object.
 
 ## Tech Stack
-- Tailwind CSS via Play CDN (`https://cdn.tailwindcss.com`)
+- Tailwind CSS v3 — self-hosted `tailwind.css` in project root (no CDN; built from `_dev/tailwind-build/`)
 - GSAP 3.12.5 + ScrollTrigger via cdnjs
 - Lenis 1.0.42 via jsdelivr (smooth scroll)
 - Google Fonts: Cormorant Garamond + Inter
@@ -66,11 +66,7 @@ Always init: Lenis → `lenis.on('scroll', ScrollTrigger.update)` → `gsap.tick
 
 ## Placeholder Token Registry
 
-All visual placeholders are resolved. The one remaining gap:
-
-**`booking.newsletterEndpoint`** in `config.js` — newsletter forms are rendered but submissions go nowhere until this is set.
-
-Everything else is live: social links, media embeds, booking email (`cheloramirezmusic@gmail.com`), hero photo, gallery photos, event dates.
+All placeholders are fully resolved. Everything is live: social links, media embeds, booking email (`cheloramirezmusic@gmail.com`), hero photo, gallery photos, event dates, newsletter forms (Kit.com form `10248599`).
 
 **Booking form** submits via Web3Forms (AJAX). Key: `web3formsKey` in `config.js`.
 
@@ -84,9 +80,12 @@ Everything else is live: social links, media embeds, booking email (`cheloramire
 
 ## Screenshot Workflow
 Puppeteer at `_dev/node_modules/puppeteer`. Scripts in `_dev/`. Screenshots → `./temporary screenshots/`.
-- **Quick:** `node _dev/screenshot.mjs http://localhost:3000`
-- **Mobile:** `node _dev/screenshot-mobile.mjs http://localhost:3000`
-- **Tablet:** `node _dev/screenshot-tablet.mjs http://localhost:3000`
+- **Quick:** `node _dev/screenshot.mjs http://localhost:3000` — 7 section crops at 1440px
+- **Mobile:** `node _dev/screenshot-mobile.mjs http://localhost:3000` — iPhone 12 Pro (390px)
+- **Tablet:** `node _dev/screenshot-tablet.mjs http://localhost:3000` — iPad Air portrait (820px)
+- **Full page:** `node _dev/screenshot-full.mjs http://localhost:3000` — single `full-page.png`, full scroll height
+- **Multi-width:** `node _dev/screenshot-widths.mjs http://localhost:3000` — `nav-1024.png` … `nav-1440.png` (5 breakpoints)
+- **Per-section:** `node _dev/screenshot-nodal.mjs http://localhost:3000` — `nodal-hero.png` … `nodal-contact.png` (7 sections, scrolls to each)
 
 Full usage — named snapshots, comparison tips, expected behavior per mode: `_dev/screenshot-guide.md`
 
@@ -114,11 +113,22 @@ Photos: `brand assets/photos/` · Logos: `brand assets/logos/`
 
 After pasting any user-provided copy, run the smart quote syntax check. Full details, translation workflow, and syntax-check command: `_dev/i18n.md`
 
+## Tailwind CSS Rebuild
+Tailwind is pre-compiled into `tailwind.css` — no CDN, no runtime dependency.
+
+**Rebuild when:** a new Tailwind utility class is added to either HTML file that wasn't present before. If a class has no visual effect, a rebuild is needed.
+
+```
+cd _dev/tailwind-build && node_modules/.bin/tailwindcss -c tailwind.config.js -i input.css -o ../../tailwind.css --minify
+```
+
+Config is at `_dev/tailwind-build/tailwind.config.js` — update it if the color palette or font families change, then rebuild. Commit `tailwind.css` alongside any HTML changes.
+
 ## Hard Rules
 - Do not use `transition-all`
 - Do not use default Tailwind blue/indigo as primary color
 - Do not stop after one screenshot pass
-- Do not add a JavaScript framework or build step. Do not split `index.html` into components. Standalone landing pages with distinct audiences are allowed.
+- Do not add a JavaScript framework or runtime build step. Do not split `index.html` into components. Standalone landing pages with distinct audiences are allowed. (Tailwind is the one exception — it is pre-built once via CLI and committed as a static file.)
 - Do not change the color palette without user approval
 - Do not use glassmorphism or visible card containers on scroll sections
 - Do not use generic fonts (Arial, Roboto, or Inter) as a display font
