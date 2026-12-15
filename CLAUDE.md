@@ -30,6 +30,7 @@ Full color table, brand names, and Tailwind config block: `_dev/design-system.md
 5. `#videos` — YouTube embed + thumbnails
 6. `#gallery` — Masonry photo grid with lightbox. Clicking any `.gallery-item` opens `#lightbox` (full-screen overlay). Visibility toggled via `.is-open` class — do not re-implement.
    Legal modals: `#privacy-modal` and `#terms-modal` use the same `.is-open` pattern, triggered by `openLegalModal('modal-id')`. Linked from footer. Do not re-implement.
+   `index.html` auto-opens `#privacy-modal` when loaded with the hash `#privacy-modal` (e.g. `index.html#privacy-modal`). Use this pattern to deep-link to the privacy policy from standalone pages like `private-events.html` — link to `index.html#privacy-modal` with `target="_blank"` rather than trying to call `openLegalModal` cross-page.
 7. `#events` — Upcoming shows list + Past Performances subsection (`#past-performances`) + embedded newsletter signup strip
 8. `#contact` — Booking form + footer (footer contains second newsletter form)
 
@@ -105,6 +106,8 @@ Photos: `brand assets/photos/` · Logos: `brand assets/logos/`
 
 ## Internationalisation (EN/ES)
 `TRANSLATIONS` object in each page's `<script>` block. `setLanguage(lang)` swaps `[data-i18n]`, `[data-i18n-html]`, `[data-i18n-placeholder]`. Default: **Spanish (`es`)**. Elements added after the main `<script>` block must hardcode Spanish as default text. Language preference persists across pages via `localStorage` key `cr-lang`.
+
+**`window.setLanguage` is a global.** Any script block that runs after the main `<script>` (e.g. the newsletter popup IIFE) must call `window.setLanguage(localStorage.getItem('cr-lang') || 'es')` before showing its content — otherwise its `data-i18n*` elements stay in the hardcoded Spanish default. The popup already does this inside its `setTimeout` show callback.
 
 **Key naming convention:**
 - `index.html` keys: plain names (`nav-about`, `contact-label`, etc.)

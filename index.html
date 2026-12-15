@@ -945,11 +945,14 @@
           <p class="text-gold" style="font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.75rem;" data-i18n="past-antioquia-label">Antioquia</p>
           <div style="height:1px; background:rgba(229,181,71,0.18); margin-bottom:1.5rem;"></div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-3">
+            <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">Altamira</p>
             <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">Angelópolis</p>
             <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">Armenia Mantequilla</p>
+            <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">Campamento</p>
             <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">Ciudad Bolívar</p>
             <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">Concepción</p>
             <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">Dabeiba</p>
+            <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">El Retiro</p>
             <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">El Santuario</p>
             <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">Entrerríos</p>
             <p class="font-display text-cream" style="font-size:1.1rem; line-height:1.3;">Frontino</p>
@@ -983,17 +986,20 @@
             </h3>
           </div>
 
-          <form id="newsletter-form" action="https://app.kit.com/forms/10248599/subscriptions" method="POST" class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-            <input type="email" name="email_address" placeholder="Your email address" required
-              style="background:rgba(255,255,255,0.04); border:1px solid rgba(229,181,71,0.3); color:#F2E6C9; padding:0.875rem 1.25rem; font-family:'Inter',sans-serif; font-size:0.875rem; outline:none; min-width:260px; transition:border-color 0.2s;"
-              onfocus="this.style.borderColor='#E5B547'" onblur="this.style.borderColor='rgba(229,181,71,0.3)'"
-              data-i18n-placeholder="nl-email" />
-            <button type="submit"
-              class="font-body font-medium text-site bg-gold hover:bg-cream transition-colors whitespace-nowrap"
-              style="padding:0.875rem 1.75rem; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; border:none; cursor:pointer;"
-              data-i18n="nl-btn">
-              Subscribe
-            </button>
+          <form id="newsletter-form" action="https://app.kit.com/forms/10248599/subscriptions" method="POST" class="flex flex-col gap-2 w-full md:w-auto">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input type="email" name="email_address" placeholder="Your email address" required
+                style="background:rgba(255,255,255,0.04); border:1px solid rgba(229,181,71,0.3); color:#F2E6C9; padding:0.875rem 1.25rem; font-family:'Inter',sans-serif; font-size:0.875rem; outline:none; min-width:260px; transition:border-color 0.2s;"
+                onfocus="this.style.borderColor='#E5B547'" onblur="this.style.borderColor='rgba(229,181,71,0.3)'"
+                data-i18n-placeholder="nl-email" />
+              <button type="submit"
+                class="font-body font-medium text-site bg-gold hover:bg-cream transition-colors whitespace-nowrap"
+                style="padding:0.875rem 1.75rem; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; border:none; cursor:pointer;"
+                data-i18n="nl-btn">
+                Subscribe
+              </button>
+            </div>
+            <p class="font-body" style="font-size:0.72rem; line-height:1.55; color:#8A7A69;" data-i18n-html="nl-privacy-notice">Al suscribirte, aceptas recibir noticias de Chelo Ramírez sobre conciertos y música nueva. Puedes darte de baja cuando quieras. <a href="#" onclick="openLegalModal('privacy-modal'); return false;" style="color:#E5B547; text-decoration:underline; text-underline-offset:3px;">Política de Privacidad</a></p>
           </form>
 
         </div>
@@ -1078,6 +1084,7 @@
           <button type="submit" class="bg-gold text-site font-body font-semibold px-12 py-4 hover:bg-cream transition-colors w-full md:w-auto" style="font-size:0.8rem; letter-spacing:0.18em; text-transform:uppercase; cursor:pointer; border:none;" data-i18n="form-submit">
             Send Request
           </button>
+          <p class="font-body" style="font-size:0.72rem; line-height:1.55; color:#8A7A69; margin-top:0.75rem;" data-i18n-html="form-privacy-notice">Usaremos tus datos solo para responder a tu solicitud. <a href="#" onclick="openLegalModal('privacy-modal'); return false;" style="color:#E5B547; text-decoration:underline; text-underline-offset:3px;">Política de Privacidad</a></p>
         </div>
 
         <!-- Fallback email -->
@@ -1102,16 +1109,19 @@
       <p class="text-muted mb-8" style="font-size:0.875rem;" data-i18n="footer-sub">Sign up and stay updated on new releases and shows</p>
 
       <!-- Newsletter form -->
-      <form id="newsletter-footer-form" action="https://app.kit.com/forms/10248599/subscriptions" method="POST" class="flex gap-0 justify-center mb-10" style="max-width:420px; margin-left:auto; margin-right:auto;">
-        <input type="email" name="email_address" placeholder="Your email" required
-          style="flex:1; background:rgba(255,255,255,0.06); border:1px solid rgba(229,181,71,0.25); border-right:none; color:#F2E6C9; padding:0.75rem 1.25rem; font-family:'Inter',sans-serif; font-size:0.85rem; outline:none; border-radius:9999px 0 0 9999px;"
-          data-i18n-placeholder="footer-email" />
-        <button type="submit"
-          class="font-body font-semibold text-site bg-gold hover:bg-cream transition-colors whitespace-nowrap"
-          style="padding:0.75rem 1.5rem; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; border:none; cursor:pointer; border-radius:0 9999px 9999px 0;"
-          data-i18n="footer-btn">
-          Sign Up
-        </button>
+      <form id="newsletter-footer-form" action="https://app.kit.com/forms/10248599/subscriptions" method="POST" class="flex flex-col items-center gap-3 mb-10" style="max-width:420px; margin-left:auto; margin-right:auto;">
+        <div class="flex gap-0 w-full">
+          <input type="email" name="email_address" placeholder="Your email" required
+            style="flex:1; background:rgba(255,255,255,0.06); border:1px solid rgba(229,181,71,0.25); border-right:none; color:#F2E6C9; padding:0.75rem 1.25rem; font-family:'Inter',sans-serif; font-size:0.85rem; outline:none; border-radius:9999px 0 0 9999px;"
+            data-i18n-placeholder="footer-email" />
+          <button type="submit"
+            class="font-body font-semibold text-site bg-gold hover:bg-cream transition-colors whitespace-nowrap"
+            style="padding:0.75rem 1.5rem; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; border:none; cursor:pointer; border-radius:0 9999px 9999px 0;"
+            data-i18n="footer-btn">
+            Sign Up
+          </button>
+        </div>
+        <p class="font-body text-center" style="font-size:0.72rem; line-height:1.55; color:#8A7A69;" data-i18n-html="nl-privacy-notice">Al suscribirte, aceptas recibir noticias de Chelo Ramírez sobre conciertos y música nueva. Puedes darte de baja cuando quieras. <a href="#" onclick="openLegalModal('privacy-modal'); return false;" style="color:#E5B547; text-decoration:underline; text-underline-offset:3px;">Política de Privacidad</a></p>
       </form>
 
       <!-- Social icons -->
@@ -1389,6 +1399,7 @@
         'nl-email':        'Your email address',
         'nl-btn':          'Subscribe',
         'nl-popup-sub':    'Get updates on new shows and releases — straight to your inbox.',
+        'nl-privacy-notice': 'By subscribing, you agree to receive news from Chelo Ramírez about concerts and new music. You can unsubscribe at any time. <a href="#" onclick="openLegalModal(\'privacy-modal\'); return false;" style="color:#E5B547; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a>',
         'contact-label':   'Book a Show',
         'contact-heading': 'Bring the Mariachelo<br /><em class="text-gold italic">to Your Event</em>',
         'contact-sub':     "Wedding, festival, corporate event, or private show? Fill out the form and we'll reply within 24 hours.",
@@ -1407,6 +1418,7 @@
         'form-success':     "Thank you — we'll be in touch soon.",
         'form-error':       'Something went wrong. Please try again.',
         'form-email-cta':  'Or email us directly:',
+        'form-privacy-notice': 'We&rsquo;ll only use your information to respond to your request. <a href="#" onclick="openLegalModal(\'privacy-modal\'); return false;" style="color:#E5B547; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a>',
         'footer-heading':  'Join the Chelo Ramírez mailing list',
         'footer-sub':      'Sign up and stay updated on new releases and shows',
         'footer-email':    'Your email',
@@ -1454,6 +1466,7 @@
         'nl-email':        'Tu correo electrónico',
         'nl-btn':          'Suscribirse',
         'nl-popup-sub':    'Recibe novedades sobre shows y lanzamientos directo a tu correo.',
+        'nl-privacy-notice': 'Al suscribirte, aceptas recibir noticias de Chelo Ramírez sobre conciertos y música nueva. Puedes darte de baja cuando quieras. <a href="#" onclick="openLegalModal(\'privacy-modal\'); return false;" style="color:#E5B547; text-decoration:underline; text-underline-offset:3px;">Política de Privacidad</a>',
         'contact-label':   'Reservar un Show',
         'contact-heading': 'Trae el Mariachelo<br /><em class="text-gold italic">a Tu Evento</em>',
         'contact-sub':     '¿Boda, festival, evento corporativo o show privado? Completa el formulario y te respondemos en 24 horas.',
@@ -1472,6 +1485,7 @@
         'form-success':     'Gracias — nos pondremos en contacto pronto.',
         'form-error':       'Algo salió mal. Por favor inténtalo de nuevo.',
         'form-email-cta':  'O escríbenos directamente:',
+        'form-privacy-notice': 'Usaremos tus datos solo para responder a tu solicitud. <a href="#" onclick="openLegalModal(\'privacy-modal\'); return false;" style="color:#E5B547; text-decoration:underline; text-underline-offset:3px;">Política de Privacidad</a>',
         'footer-heading':  'Únete a la lista de Chelo Ramírez',
         'footer-sub':      'Regístrate y mantente al día con nuevos lanzamientos y shows',
         'footer-email':    'Tu correo',
@@ -1520,6 +1534,8 @@
     // Init saved language on load — default is Spanish
     const _savedLang = localStorage.getItem('cr-lang') || 'es';
     setLanguage(_savedLang);
+    // Expose globally so popup script (which runs after popup HTML) can re-apply language
+    window.setLanguage = setLanguage;
 
     // ══ Apply config.js values to all links ══
     (function applyConfig() {
@@ -1672,6 +1688,7 @@
           onmouseover="this.style.background='#F2E6C9'" onmouseout="this.style.background='#E5B547'"
           onfocus="this.style.background='#F2E6C9'" onblur="this.style.background='#E5B547'"
           data-i18n="nl-btn">Suscribirse</button>
+        <p class="font-body" style="font-size:0.72rem; line-height:1.55; color:#8A7A69; margin-top:-0.25rem;" data-i18n-html="nl-privacy-notice">Al suscribirte, aceptas recibir noticias de Chelo Ramírez sobre conciertos y música nueva. Puedes darte de baja cuando quieras. <a href="#" onclick="openLegalModal('privacy-modal'); return false;" style="color:#E5B547; text-decoration:underline; text-underline-offset:3px;">Política de Privacidad</a></p>
       </form>
 
     </div>
@@ -1695,6 +1712,8 @@
       }
 
       setTimeout(() => {
+        // Re-apply language so popup elements (which are after the main script) get correct text
+        if (window.setLanguage) window.setLanguage(localStorage.getItem('cr-lang') || 'es');
         overlay.style.display = 'flex';
         gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.4 });
         gsap.fromTo(card,    { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' });
@@ -2372,6 +2391,16 @@
 
       window.openLegalModal = openLegalModal;
     })();
+  </script>
+
+  <script>
+    // Allow private-events.html (and any external link) to deep-link to the privacy modal
+    // by navigating to index.html#privacy-modal
+    if (window.location.hash === '#privacy-modal') {
+      window.addEventListener('load', function () {
+        if (window.openLegalModal) window.openLegalModal('privacy-modal');
+      });
+    }
   </script>
 
 </body>
